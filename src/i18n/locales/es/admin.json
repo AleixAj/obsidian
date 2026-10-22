@@ -294,7 +294,7 @@
     "save": "Guardar stock",
     "saved": "Stock guardado.",
     "saveError": "No se ha podido guardar el stock.",
-    "invalid": "El stock y el aviso deben ser números enteros desde 0.",
+    "invalid": "El stock y el aviso deben ser números enteros, de 0 en adelante.",
     "conflict": "Alguien ha cambiado este stock mientras lo editabas. Ya se han cargado los números nuevos: revísalos y vuelve a guardar.",
     "legendLow": "stock bajo",
     "legendOut": "agotado",
@@ -307,7 +307,7 @@
       "return": "Devolución",
       "cancel": "Pedido cancelado"
     },
-    "demoNote": "Las cuentas demo pueden añadir stock pero no quitarlo, así la tienda nunca se queda agotada."
+    "demoNote": "Las cuentas de demo pueden añadir stock pero no quitarlo, así la tienda nunca se queda agotada."
   },
   "customers": {
     "title": "Clientes",
@@ -409,7 +409,7 @@
     "needReason": "Escribe un motivo para el cliente antes de rechazar.",
     "approved": "Devolución aprobada.",
     "rejected": "Devolución rechazada.",
-    "refundDone": "Reembolso hecho.",
+    "refundDone": "Reembolso completado.",
     "updateError": "No se ha podido actualizar la devolución."
   },
   "users": {
@@ -512,7 +512,7 @@
       "placed": "Producto colocado en {{code}}.",
       "freed": "{{code}} ya está libre.",
       "updateError": "No se ha podido actualizar la ubicación.",
-      "demoNoFree": "Las cuentas demo no pueden liberar ubicaciones, así el almacén nunca se queda vacío."
+      "demoNoFree": "Las cuentas de demo no pueden liberar ubicaciones, así el almacén nunca se queda vacío."
     }
   }
 }

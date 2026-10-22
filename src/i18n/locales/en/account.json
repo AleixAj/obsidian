@@ -1,10 +1,10 @@
 {
   "auth": {
     "errors": {
-      "oauth": "Social login is not configured yet. Add provider credentials in the Laravel .env.",
+      "oauth": "Google sign-in isn't available right now. Please use your email and password.",
       "acceptTerms": "Please accept the terms before creating an account.",
       "invalid": "Invalid credentials or email already in use.",
-      "failed": "Auth failed. Try again.",
+      "failed": "We couldn't sign you in. Please try again.",
       "demo": "Could not open the demo account. Try again in a moment."
     },
     "side": {
@@ -38,7 +38,7 @@
     },
     "demo": {
       "title": "✦ Reviewing this project?",
-      "text": "Skip the sign up. Explore it with sample data in one click.",
+      "text": "Skip the sign-up and explore it with sample data in one click.",
       "opening": "Opening…",
       "customer": "Demo customer",
       "admin": "Admin panel ↗"
@@ -64,7 +64,7 @@
       "end": ". Subscribe me to the Inner Circle newsletter for early drops and exclusive pieces."
     },
     "submit": {
-      "working": "Working...",
+      "working": "One moment...",
       "signin": "Sign in",
       "signup": "Create account"
     },
@@ -116,13 +116,13 @@
     "view": "View order {{number}}"
   },
   "overview": {
-    "memberSince": "Member since 2024 ✦ {{tier}} Tier",
+    "memberSince": "Member since 2024 ✦ {{tier}} tier",
     "welcome": "Welcome back, ",
     "member": "Member",
     "lastLogin": "✦ Last login",
     "stats": {
       "totalOrders": "Total orders",
-      "synced": "Synced from backend",
+      "synced": "Up to date",
       "lifetimeSpend": "Lifetime spend",
       "tierUnlocked": "{{tier}} tier unlocked",
       "rewardPoints": "Reward points",
@@ -132,8 +132,8 @@
     },
     "tier": {
       "tag": "Inner Circle ✦ {{tier}}",
-      "title": "You're {{amount}} from {{tier}} tier.",
-      "textGold": "Gold unlocks 12h early access to every drop, free shipping on every order and a −15% birthday gift.",
+      "title": "You're {{amount}} away from {{tier}} tier.",
+      "textGold": "Gold unlocks 12h early access to every drop, free shipping on every order and 15% off on your birthday.",
       "textOnyx": "Onyx unlocks 24h early access to every drop, a personal stylist via WhatsApp, and the FW26 archive jacket as a welcome gift. Limited to 200 members worldwide.",
       "topTitle": "You're in our highest tier.",
       "topText": "Onyx members get 24h early access to every drop and a personal stylist. Thank you for being part of Obsidian.",
@@ -179,7 +179,7 @@
     "form": {
       "new": "New address",
       "edit": "Edit address",
-      "saved": "Saved to your authenticated Obsidian account.",
+      "saved": "Saved to your Obsidian account.",
       "label": "Label",
       "labelPlaceholder": "Home",
       "fullName": "Full name",
@@ -201,7 +201,7 @@
     "badge": "Default",
     "fallbackLabel": "Address",
     "edit": "Edit",
-    "setDefault": "Set default",
+    "setDefault": "Make default",
     "remove": "Remove",
     "addNew": "Add new address",
     "confirmRemove": "Delete this address?",
@@ -241,7 +241,7 @@
     "eyebrow": "✦ Members only · {{tier}} tier",
     "current": "Current ✦ {{tier}}",
     "points": "{{points}} points · {{credit}} credit available",
-    "text": "Spend €4 to earn 1 point. Redeem 100 points = €2 off. Points never expire while your tier is active.",
+    "text": "Earn 1 point for every €4 you spend. Every 100 points are worth €2 off. Points never expire while your tier is active.",
     "progress": " to {{tier}}",
     "redeem": "Redeem points",
     "benefits": "Tier benefits",
@@ -256,7 +256,7 @@
       "gold": {
         "perk1": "12h early access to drops",
         "perk2": "Free shipping always",
-        "perk3": "−15% birthday gift",
+        "perk3": "15% off on your birthday",
         "perk4": "Priority support"
       },
       "onyx": {
@@ -296,7 +296,7 @@
       "requested": "We received your return request. We'll review it in 1–2 days.",
       "approved": "Return approved. Send the parcel and we'll refund you when it arrives.",
       "rejected": "We couldn't accept this return.",
-      "refunded": "Refund done"
+      "refunded": "Refund completed"
     },
     "return": "Return {{number}}",
     "request": "Request a return ↗",

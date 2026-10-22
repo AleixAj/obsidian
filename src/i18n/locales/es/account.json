@@ -1,7 +1,7 @@
 {
   "auth": {
     "errors": {
-      "oauth": "El acceso con redes sociales aún no está configurado. Añade las credenciales del proveedor en el .env de Laravel.",
+      "oauth": "El acceso con Google no está disponible ahora mismo. Entra con tu email y contraseña.",
       "acceptTerms": "Acepta las condiciones antes de crear la cuenta.",
       "invalid": "Datos incorrectos o email ya registrado.",
       "failed": "No se ha podido entrar. Inténtalo de nuevo.",
@@ -38,7 +38,7 @@
     },
     "demo": {
       "title": "✦ ¿Estás revisando este proyecto?",
-      "text": "Sáltate el registro. Explóralo con datos de ejemplo en un clic.",
+      "text": "Sin registrarte: explóralo con datos de ejemplo en un clic.",
       "opening": "Abriendo…",
       "customer": "Cliente demo",
       "admin": "Panel de administración ↗"
@@ -122,7 +122,7 @@
     "lastLogin": "✦ Último acceso",
     "stats": {
       "totalOrders": "Pedidos totales",
-      "synced": "Sincronizado con el servidor",
+      "synced": "Actualizado",
       "lifetimeSpend": "Gasto total",
       "tierUnlocked": "Nivel {{tier}} desbloqueado",
       "rewardPoints": "Puntos",
@@ -133,11 +133,11 @@
     "tier": {
       "tag": "Círculo Obsidian ✦ {{tier}}",
       "title": "Te faltan {{amount}} para el nivel {{tier}}.",
-      "textGold": "El nivel Oro te da acceso 12 h antes a cada drop, envío gratis en todos los pedidos y un regalo de cumpleaños de −15%.",
+      "textGold": "El nivel Oro te da acceso 12 h antes a cada drop, envío gratis en todos los pedidos y un 15 % de descuento por tu cumpleaños.",
       "textOnyx": "El nivel Ónice te da acceso 24 h antes a cada drop, un estilista personal por WhatsApp y la chaqueta de archivo FW26 como regalo de bienvenida. Limitado a 200 miembros en todo el mundo.",
       "topTitle": "Estás en nuestro nivel más alto.",
       "topText": "Los miembros Ónice tienen acceso 24 h antes a cada drop y un estilista personal. Gracias por formar parte de Obsidian.",
-      "progress": "{{percent}}% hacia {{tier}}"
+      "progress": "{{percent}} % hacia {{tier}}"
     },
     "recent": "Pedidos recientes ",
     "recentRange": "— Últimos 30 días",
@@ -241,7 +241,7 @@
     "eyebrow": "✦ Solo miembros · Nivel {{tier}}",
     "current": "Actual ✦ {{tier}}",
     "points": "{{points}} puntos · {{credit}} de saldo disponible",
-    "text": "Gana 1 punto por cada 4 € que gastes. Canjea 100 puntos = 2 € de descuento. Los puntos no caducan mientras tu nivel siga activo.",
+    "text": "Gana 1 punto por cada 4 € que gastes. Cada 100 puntos equivalen a 2 € de descuento. Los puntos no caducan mientras tu nivel siga activo.",
     "progress": " para {{tier}}",
     "redeem": "Canjear puntos",
     "benefits": "Ventajas de cada nivel",
@@ -256,7 +256,7 @@
       "gold": {
         "perk1": "Acceso a los drops 12 h antes",
         "perk2": "Envío siempre gratis",
-        "perk3": "Regalo de cumpleaños de −15%",
+        "perk3": "15 % de descuento en tu cumpleaños",
         "perk4": "Atención prioritaria"
       },
       "onyx": {
@@ -296,7 +296,7 @@
       "requested": "Hemos recibido tu solicitud de devolución. La revisaremos en 1–2 días.",
       "approved": "Devolución aprobada. Envía el paquete y te devolveremos el dinero cuando llegue.",
       "rejected": "No hemos podido aceptar esta devolución.",
-      "refunded": "Reembolso hecho"
+      "refunded": "Reembolso completado"
     },
     "return": "Devolución {{number}}",
     "request": "Solicitar una devolución ↗",

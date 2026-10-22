@@ -4,7 +4,7 @@
     "viewAll": "Ver todo"
   },
   "errors": {
-    "apiDown": "La API del catálogo no ha respondido.",
+    "apiDown": "Ahora mismo no podemos conectar con el catálogo.",
     "retry": "Reintentar",
     "hint": "¿Backend apagado? `php artisan serve` en :8000"
   },
@@ -13,7 +13,7 @@
       "stats1": "FW 26 ✦ Vol. 04",
       "stats2": "14 piezas ✦ Edición limitada",
       "live": "FW 26 / Drop 04 — Ya disponible",
-      "text": "Un estudio de sombra y brillo. Punto de peso, herrajes fundidos en oro y siluetas a medida para la ciudad de madrugada.",
+      "text": "Un estudio de sombra y brillo. Punto grueso, herrajes bañados en oro y siluetas a medida para la ciudad de madrugada.",
       "lookbook": "Lookbook",
       "scroll": "Desliza"
     },
@@ -50,13 +50,13 @@
       "gold": "donde",
       "after": "la ciudad",
       "line2": "se olvida de sí misma.",
-      "text": "De callejones con luz de sodio a andenes del último tren: Obsidian vive donde el día no llega. Cada pieza numerada, cada drop definitivo.",
+      "text": "De callejones bajo farolas naranjas a andenes del último tren: Obsidian vive donde el día no llega. Cada pieza va numerada y cada drop es único.",
       "seeLookbook": "Ver el lookbook"
     },
     "drop": {
       "tag": "✦ Próximo lanzamiento",
       "name": "Drop 05 — Eclipse",
-      "sub": "Acceso anticipado para miembros · 12 h antes",
+      "sub": "Acceso anticipado para miembros · 12 h antes que nadie",
       "days": "Días",
       "hours": "Horas",
       "minutes": "Minutos",
@@ -77,7 +77,7 @@
     "quote": {
       "part1": "\"No vestimos para la luz del día. ",
       "gold1": "Vestimos",
-      "part2": " para la hora de después — ",
+      "part2": " para lo que viene después — ",
       "part3": "cuando la ciudad se ",
       "gold2": "olvida",
       "part4": " de sí misma.\"",
@@ -149,8 +149,8 @@
     "minPrice": "Precio mínimo",
     "maxPrice": "Precio máximo",
     "colors": {
-      "obsidian": "Obsidian",
-      "gold": "Oro",
+      "obsidian": "Obsidiana",
+      "gold": "Dorado",
       "tobacco": "Tabaco",
       "bone": "Hueso",
       "bronze": "Bronce",
@@ -168,7 +168,7 @@
   },
   "product": {
     "loading": "✦ Cargando producto…",
-    "loadingSub": "Pidiéndolo al catálogo.",
+    "loadingSub": "Consultando el catálogo.",
     "error": "✦ No se ha podido cargar este producto",
     "home": "Inicio",
     "views": {
@@ -194,8 +194,8 @@
       "shippingValue": "Gratis a partir de 200 € · 2 días en la UE",
       "returnsLabel": "✦ Devoluciones",
       "returnsValue": "30 días · Sin preguntas",
-      "madeInLabel": "✦ Hecho en",
-      "madeInValue": "Barcelona, España · Acabado a mano",
+      "madeInLabel": "✦ Origen",
+      "madeInValue": "Diseñado en Barcelona · Acabado a mano en Los Ángeles",
       "materialLabel": "✦ Material",
       "materialValue": "Loopback portugués de 580 g/m²"
     },
@@ -210,11 +210,11 @@
       },
       "ship": {
         "title": "Envíos y devoluciones",
-        "body": "Envío gratis en la UE a partir de 200 €. De 2 a 3 días laborables con DHL Express. Devoluciones gratis en 30 días, con las etiquetas originales puestas. Los artículos sin devolución se marcan al pagar."
+        "body": "Envío gratis en la UE a partir de 200 €. De 2 a 3 días laborables con DHL Express. Devoluciones gratis en 30 días, con las etiquetas originales puestas. Los artículos sin derecho a devolución se indican al pagar."
       },
       "story": {
         "title": "La historia",
-        "body": "Drop 04 ✦ Aurum es nuestra colección más pesada hasta hoy. Diseñada en Barcelona entre febrero y mayo, y producida en Los Ángeles con nuestros socios desde 2022. Limitada a 200 unidades por pieza, cada una con su propio número."
+        "body": "Drop 04 ✦ Aurum es nuestra colección más pesada hasta hoy. Diseñada en Barcelona entre febrero y mayo, y producida en Los Ángeles con talleres con los que trabajamos desde 2022. Limitada a 200 unidades por pieza, cada una con su propio número."
       }
     },
     "complete": {
@@ -229,7 +229,7 @@
     "line1": "Nacido en la",
     "line2": "ciudad.",
     "line3": "Forjado en oro.",
-    "intro": "Rodado durante tres noches en Barcelona, el Lookbook 04 muestra la colección FW26 tal y como se vive: bajo luz de sodio, en calles mojadas, entre los últimos trenes. Con nuestra comunidad de artistas, deportistas y noctámbulos.",
+    "intro": "Fotografiado durante tres noches en Barcelona, el Lookbook 04 muestra la colección FW26 tal y como se vive: bajo luz de sodio, en calles mojadas, entre los últimos trenes. Lo protagoniza nuestra comunidad de artistas, deportistas y noctámbulos.",
     "frames": {
       "community": "FOTO 01 · COMUNIDAD",
       "editorial": "FOTO 02 · EDITORIAL",

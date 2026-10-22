@@ -64,7 +64,7 @@ test("the customer sees the refund", async ({ page }) => {
   await expect(page).toHaveURL(/\/account/);
   await page.goto("/account/orders");
 
-  await expect(page.getByText(/Refund done/)).toBeVisible();
+  await expect(page.getByText(/Refund completed/)).toBeVisible();
 });
 
 test("the warehouse prepares a paid order but can't open customers", async ({ page }) => {

@@ -115,7 +115,7 @@ function FeaturedGrid() {
           >
             {t("errors.retry")} <Icon.Arrow />
           </button>
-          <div className="hint">{t("errors.hint")}</div>
+          {import.meta.env.DEV && <div className="hint">{t("errors.hint")}</div>}
         </div>
       ) : (
         <div className="product-grid">

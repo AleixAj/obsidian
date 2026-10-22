@@ -72,7 +72,7 @@
     }
   },
   "layout": {
-    "logOut": "Log out",
+    "logOut": "Sign out",
     "openMenu": "Open menu",
     "searchPlaceholder": "Search orders, customers…",
     "searchLabel": "Search orders",
@@ -108,7 +108,7 @@
   },
   "login": {
     "title": "Back office",
-    "lead": "Orders, sales and stock of the Obsidian store. Try it with demo data: each role sees different sections, and the API checks every permission.",
+    "lead": "The Obsidian store's orders, sales and stock. Try it with demo data: each role sees different sections, and the API checks every permission.",
     "noAccess": "This account has no access to the admin panel.",
     "enterAs": "Enter as {{name}}",
     "can": {
@@ -141,11 +141,11 @@
       "30d": "Sales · last 30 days"
     },
     "loadError": "Could not load the dashboard.",
-    "loading": "Loading numbers…",
+    "loading": "Loading data…",
     "kpis": {
       "sales": "Sales",
       "orders": "Orders",
-      "averageTicket": "Average ticket",
+      "averageTicket": "Average order value",
       "returnRate": "Return rate"
     },
     "bestSellers": "Best sellers",
@@ -157,7 +157,7 @@
     "lowStock_one": "Low stock · {{count}} variant",
     "lowStock_other": "Low stock · {{count}} variants",
     "sizeLine": "{{sku}} · size {{size}}",
-    "out": "Out",
+    "out": "Sold out",
     "left_one": "{{count}} left",
     "left_other": "{{count}} left"
   },
@@ -187,7 +187,7 @@
     "placed": "Order placed",
     "by": "by {{name}}",
     "updateStatus": "Update status",
-    "closed": "This order is closed. No more changes.",
+    "closed": "This order is closed and can't be changed.",
     "onlySupport": "Only customer support can mark this order as returned.",
     "notePlaceholder": "e.g. tracking number",
     "shippingAddress": "Shipping address",
@@ -294,7 +294,7 @@
     "save": "Save stock",
     "saved": "Stock saved.",
     "saveError": "Could not save the stock.",
-    "invalid": "Stock and alert must be whole numbers from 0.",
+    "invalid": "Stock and alert must be whole numbers (0 or more).",
     "conflict": "Someone changed this stock while you were editing. The new numbers are loaded: check them and save again.",
     "legendLow": "low stock",
     "legendOut": "out of stock",
@@ -341,7 +341,7 @@
     "stats": {
       "orders": "Orders",
       "spent": "Total spent",
-      "averageTicket": "Average ticket",
+      "averageTicket": "Average order value",
       "returns": "Returns"
     },
     "orderHistory": "Order history",
@@ -390,7 +390,7 @@
     "refund": "Refund",
     "reason": "Reason",
     "noComment": "No comment from the customer.",
-    "supportAnswer": "Answer from support",
+    "supportAnswer": "Reply from support",
     "nextStep": "Next step",
     "restock": "Put the units back in stock",
     "noteLabel": "Note for the customer",
@@ -402,14 +402,14 @@
     "whenArrivesRestock": "When the parcel arrives, refund {{amount}} to the customer and the units go back to stock.",
     "refundButton": "Refund {{amount}}",
     "simulated": "Payments are simulated in this project: no real money moves.",
-    "refundedOn": "Refunded {{date}}.",
+    "refundedOn": "Refunded on {{date}}.",
     "reference": "Reference",
     "rejectedText": "This return was rejected. Nothing else to do.",
     "handledBy": "Handled by {{name}}",
     "needReason": "Write a reason for the customer before rejecting.",
     "approved": "Return approved.",
     "rejected": "Return rejected.",
-    "refundDone": "Refund done.",
+    "refundDone": "Refund completed.",
     "updateError": "Could not update the return."
   },
   "users": {
@@ -432,7 +432,7 @@
     "addSomeone": "Add someone",
     "name": "Name",
     "email": "Email",
-    "emailHint": "they sign in with Google using it",
+    "emailHint": "they'll sign in with Google with this email",
     "adding": "Adding…",
     "add": "Add to the team",
     "added": "{{name}} was added. They can sign in with Google using {{email}}.",
@@ -459,7 +459,7 @@
     "showPlan": "Show the plan",
     "states": {
       "ok": "In stock",
-      "medium": "Half empty",
+      "medium": "Medium stock",
       "low": "Low stock",
       "out": "Out of stock",
       "empty": "Free"
@@ -495,8 +495,8 @@
       "close": "Close details",
       "position": "Aisle {{aisle}} · bay {{bay}} · level {{level}}",
       "size": "size {{size}}",
-      "alertAt_one": "Alert when {{count}} unit or fewer.",
-      "alertAt_other": "Alert when {{count}} units or fewer.",
+      "alertAt_one": "Alert at {{count}} unit or fewer.",
+      "alertAt_other": "Alert at {{count}} units or fewer.",
       "restock_one": "Restock +{{count}} unit",
       "restock_other": "Restock +{{count}} units",
       "full": "Location is full",

@@ -15,13 +15,13 @@
   },
   "session": {
     "checking": "✦ Comprobando sesión…",
-    "sub": "Buscando tu cookie de miembro de Obsidian."
+    "sub": "Un momento, estamos comprobando tu cuenta."
   },
   "announce": {
     "drop": "✦ Drop 04 — Aurum ya disponible",
     "shipping": "Envío gratis a partir de 200 €",
     "innerCircle": "Círculo Obsidian ✦ Acceso anticipado",
-    "madeIn": "Hecho en Barcelona · Fundido en oro",
+    "madeIn": "Diseñado en Barcelona · Detalles en oro",
     "limited": "Limitado a 200 unidades por pieza"
   },
   "logo": {
@@ -54,11 +54,11 @@
     "eyebrow": "Buscar ✦ Catálogo",
     "title": "Encuentra tu pieza",
     "placeholder": "Busca: sudadera, abrigo, hombre...",
-    "empty": "No hay piezas.",
+    "empty": "No hemos encontrado ninguna pieza.",
     "emptyHint": "Prueba con \"sudadera\", \"abrigo\" o \"mujer\"."
   },
   "footer": {
-    "tagline": "Prendas de peso fundidas en oro. Diseñadas en Barcelona, hechas en Los Ángeles, para llevar después de medianoche en cualquier ciudad que importe.",
+    "tagline": "Prendas de algodón pesado con detalles en oro. Diseñadas en Barcelona y confeccionadas en Los Ángeles para llevar de noche, en cualquier ciudad que importe.",
     "columns": {
       "shop": "Tienda",
       "about": "Nosotros",
@@ -100,7 +100,7 @@
     "freeUnlocked": "Envío gratis desbloqueado",
     "empty": {
       "title": "Tu cesta está vacía",
-      "sub": "Las piezas te esperan en el drop"
+      "sub": "Las piezas del drop te esperan"
     },
     "size": "Talla {{size}}",
     "defaultColor": "Por defecto",
