@@ -149,6 +149,13 @@
       "hint": "Puedes seguir su estado cuando quieras desde tu perfil, en «Pedidos».",
       "orders": "Ver mis pedidos",
       "continue": "Seguir comprando"
+    },
+    "totalLabel": "Total a pagar",
+    "preview": {
+      "holder": "Titular",
+      "expires": "Caduca",
+      "namePlaceholder": "Tu nombre",
+      "back": "Tarjeta de prueba. No sirve para pagos reales."
     }
   },
   "productCard": {

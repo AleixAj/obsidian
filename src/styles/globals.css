@@ -1907,3 +1907,373 @@ ul {
     stroke-dashoffset: 0;
   }
 }
+
+/* Payment step: card drawing on the left, form on the right. */
+.checkout-modal:has(.checkout-pay) {
+  width: min(880px, calc(100vw - 32px));
+  padding: 28px 32px 32px;
+}
+
+.checkout-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 32px;
+  align-items: stretch;
+}
+
+.checkout-side {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 32px 28px 24px;
+  background:
+    radial-gradient(90% 70% at 50% 35%, rgba(212, 175, 55, 0.07), transparent 70%),
+    var(--bg-1);
+  border: 1px solid var(--line);
+}
+
+.checkout-summary {
+  width: 100%;
+  max-width: 360px;
+  margin-top: 28px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--fg-dim);
+}
+
+.checkout-summary strong {
+  font-family: var(--font-display);
+  font-size: 24px;
+  letter-spacing: 0;
+  color: var(--gold);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ------------ Card drawing (CardPreview) ------------ */
+.card-preview {
+  width: 100%;
+  max-width: 360px;
+  aspect-ratio: 1.586;
+  perspective: 1200px;
+}
+
+.card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.7s var(--ease-out);
+}
+
+.card-preview.flipped .card-inner {
+  transform: rotateY(180deg);
+}
+
+.card-face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 14px;
+  backface-visibility: hidden;
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  color: var(--fg);
+  box-shadow:
+    0 28px 50px -22px rgba(0, 0, 0, 0.9),
+    0 10px 24px -12px rgba(212, 175, 55, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.card-front {
+  display: flex;
+  flex-direction: column;
+  padding: 20px 22px 18px;
+  background:
+    radial-gradient(120% 90% at 100% 0%, rgba(212, 175, 55, 0.24), transparent 55%),
+    radial-gradient(80% 80% at 0% 100%, rgba(128, 99, 49, 0.28), transparent 60%),
+    repeating-linear-gradient(115deg, rgba(255, 255, 255, 0.018) 0 1px, transparent 1px 7px),
+    linear-gradient(135deg, #1d1a14, #0b0a08 62%);
+}
+
+/* The diamond of the logo, very faint, as a watermark. */
+.card-front::after {
+  content: "";
+  position: absolute;
+  right: -12%;
+  bottom: -30%;
+  width: 62%;
+  aspect-ratio: 1;
+  background: url("/obsidian-logo-96.webp") center / contain no-repeat;
+  opacity: 0.07;
+  pointer-events: none;
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.card-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  color: var(--gold);
+}
+
+.card-brand {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 800;
+  font-style: italic;
+  letter-spacing: 0.04em;
+  color: var(--fg);
+  opacity: 0;
+  transform: translateY(-4px);
+  transition:
+    opacity 0.3s var(--ease),
+    transform 0.3s var(--ease);
+}
+
+.card-brand.show {
+  opacity: 1;
+  transform: none;
+}
+
+.card-chip {
+  position: relative;
+  width: 42px;
+  height: 32px;
+  margin-top: auto;
+  border-radius: 6px;
+  background: linear-gradient(135deg, var(--gold-hi), #b8912e 50%, var(--gold-soft));
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.25);
+}
+
+/* The little contact lines of the chip. */
+.card-chip span {
+  position: absolute;
+  inset: 7px 11px;
+  border: 1px solid rgba(10, 10, 10, 0.35);
+  border-radius: 3px;
+}
+
+.card-chip::before,
+.card-chip::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: rgba(10, 10, 10, 0.3);
+}
+
+.card-chip::before {
+  top: 11px;
+}
+
+.card-chip::after {
+  bottom: 11px;
+}
+
+.card-zone {
+  margin: -4px -7px;
+  padding: 4px 7px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  transition:
+    border-color 0.25s var(--ease),
+    background 0.25s var(--ease);
+}
+
+.card-zone.active {
+  border-color: rgba(212, 175, 55, 0.6);
+  background: rgba(212, 175, 55, 0.07);
+}
+
+.card-number {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 16px;
+  margin-bottom: 14px;
+  font-family: var(--font-mono);
+  font-size: clamp(15px, 4.6vw, 20px);
+  letter-spacing: 0.06em;
+  font-variant-numeric: tabular-nums;
+}
+
+.card-group {
+  display: flex;
+}
+
+.card-digit,
+.card-dot {
+  display: inline-block;
+  width: 0.68em;
+  text-align: center;
+}
+
+.card-digit {
+  color: var(--fg);
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.6);
+  animation: card-digit-in 0.25s var(--ease-out);
+}
+
+.card-dot {
+  color: var(--fg-mute);
+}
+
+@keyframes card-digit-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+.card-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+}
+
+.card-bottom small {
+  display: block;
+  margin-bottom: 3px;
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--fg-dim);
+}
+
+.card-bottom span {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.card-holder {
+  min-width: 0;
+  flex: 1;
+}
+
+.card-holder span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.card-expiry {
+  flex-shrink: 0;
+  text-align: right;
+}
+
+.card-back {
+  transform: rotateY(180deg);
+  background:
+    radial-gradient(100% 80% at 0% 0%, rgba(212, 175, 55, 0.14), transparent 60%),
+    linear-gradient(135deg, #0b0a08, #1d1a14);
+}
+
+.card-stripe {
+  height: 18%;
+  margin-top: 9%;
+  background: linear-gradient(180deg, #000, #0a0908 70%, #1a1712);
+  border-top: 1px solid rgba(212, 175, 55, 0.18);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.18);
+}
+
+.card-sign {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 7% 22px 0;
+}
+
+.card-sign-lines {
+  flex: 1;
+  height: 34px;
+  border-radius: 3px;
+  background: repeating-linear-gradient(170deg, #ece5d3 0 5px, #d9cfb6 5px 10px);
+}
+
+.card-cvc {
+  width: 64px;
+  margin: 0;
+  padding: 7px 0;
+  text-align: center;
+  border-radius: 3px;
+  background: var(--fg);
+  color: #0a0a0a;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  letter-spacing: 0.12em;
+}
+
+.card-cvc.active {
+  background: var(--fg);
+  box-shadow: 0 0 0 2px var(--gold);
+}
+
+/* Pinned to the bottom so it never spills out on small cards. */
+.card-back-text {
+  position: absolute;
+  left: 22px;
+  right: 64px;
+  bottom: 16px;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  line-height: 1.6;
+  letter-spacing: 0.06em;
+  color: var(--fg-dim);
+}
+
+.card-back-logo {
+  position: absolute;
+  right: 22px;
+  bottom: 18px;
+  opacity: 0.7;
+}
+
+@media (max-width: 760px) {
+  .checkout-modal:has(.checkout-pay) {
+    padding: 24px 20px;
+  }
+
+  .checkout-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .checkout-side {
+    padding: 22px 18px 16px;
+  }
+
+  .checkout-summary {
+    margin-top: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-inner {
+    transition: none;
+  }
+
+  .card-digit {
+    animation: none;
+  }
+}

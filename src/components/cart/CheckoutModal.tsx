@@ -9,6 +9,7 @@ import { sizedImage } from "../../utils/image";
 import { formatPrice } from "../../utils/format";
 import { Icon } from "../ui/Icon";
 import { Placeholder } from "../ui/Placeholder";
+import { CardPreview, type CardField } from "./CardPreview";
 
 /** Test card that always works (same number Stripe uses in test mode). */
 const TEST_CARD = "4242 4242 4242 4242";
@@ -46,6 +47,8 @@ export function CheckoutModal({ open, totalCents, onClose }: Props) {
   const [expiry, setExpiry] = useState("");
   const [cvc, setCvc] = useState("");
   const [error, setError] = useState<string | null>(null);
+  // The field being typed in, to highlight it on the card drawing.
+  const [focused, setFocused] = useState<CardField>(null);
   const [order, setOrder] = useState<ApiOrderDTO | null>(null);
   // Copy of the bag lines, for the photos (the bag is emptied after paying).
   const [paidItems, setPaidItems] = useState<CartItem[]>([]);
@@ -113,6 +116,12 @@ export function CheckoutModal({ open, totalCents, onClose }: Props) {
     }, FAKE_DELAY_MS);
   };
 
+  // Focus / blur handlers for one field.
+  const track = (field: CardField) => ({
+    onFocus: () => setFocused(field),
+    onBlur: () => setFocused(null),
+  });
+
   const goToOrders = () => {
     onClose();
     navigate("/account/orders");
@@ -136,7 +145,14 @@ export function CheckoutModal({ open, totalCents, onClose }: Props) {
       {step === "done" && order ? (
         <div className="checkout-done">
           <div className="checkout-check" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth={2.2}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
               <path d="M5 12.5l4.5 4.5L19 7.5" />
             </svg>
           </div>
@@ -196,7 +212,7 @@ export function CheckoutModal({ open, totalCents, onClose }: Props) {
           </div>
         </div>
       ) : (
-        <form onSubmit={handleSubmit} noValidate>
+        <form onSubmit={handleSubmit} noValidate className="checkout-pay">
           <div className="checkout-head">
             <h2 id="checkout-title">{t("checkout.title")}</h2>
             <button
@@ -209,71 +225,97 @@ export function CheckoutModal({ open, totalCents, onClose }: Props) {
             </button>
           </div>
 
-          <div className="checkout-test">
-            <span>{t("checkout.testMode")}</span>
-            <button type="button" onClick={fillTestCard} disabled={step === "processing"}>
-              {t("checkout.fillTest")}
-            </button>
-          </div>
-
-          {/* autoComplete="off": we don't want the browser to fill in a real card. */}
-          <fieldset disabled={step === "processing"} className="checkout-fields">
-            <label>
-              <span>{t("checkout.name")}</span>
-              <input value={name} onChange={(e) => setName(e.target.value)} autoComplete="off" required />
-            </label>
-            <label>
-              <span>{t("checkout.card")}</span>
-              <input
-                value={card}
-                onChange={(e) => setCard(formatCard(e.target.value))}
-                inputMode="numeric"
-                placeholder="4242 4242 4242 4242"
-                autoComplete="off"
-              />
-            </label>
-            <div className="checkout-row">
-              <label>
-                <span>{t("checkout.expiry")}</span>
-                <input
-                  value={expiry}
-                  onChange={(e) => setExpiry(formatExpiry(e.target.value))}
-                  inputMode="numeric"
-                  placeholder={t("checkout.expiryHint")}
-                  autoComplete="off"
-                />
-              </label>
-              <label>
-                <span>CVC</span>
-                <input
-                  value={cvc}
-                  onChange={(e) => setCvc(digits(e.target.value).slice(0, 4))}
-                  inputMode="numeric"
-                  placeholder="123"
-                  autoComplete="off"
-                />
-              </label>
+          <div className="checkout-grid">
+            <div className="checkout-side">
+              <CardPreview number={card} name={name} expiry={expiry} cvc={cvc} focused={focused} />
+              <div className="checkout-summary">
+                <span>{t("checkout.totalLabel")}</span>
+                <strong>{formatPrice(paidCents / 100)}</strong>
+              </div>
             </div>
-          </fieldset>
 
-          {error && (
-            <p className="checkout-error" role="alert">
-              {error}
-            </p>
-          )}
+            <div className="checkout-main">
+              <div className="checkout-test">
+                <span>{t("checkout.testMode")}</span>
+                <button type="button" onClick={fillTestCard} disabled={step === "processing"}>
+                  {t("checkout.fillTest")}
+                </button>
+              </div>
 
-          <button type="submit" className="btn-checkout" disabled={step === "processing"}>
-            {step === "processing" ? (
-              <>
-                <span className="checkout-spinner" aria-hidden="true" /> {t("checkout.processing")}
-              </>
-            ) : (
-              <>
-                {t("checkout.pay", { amount: formatPrice(paidCents / 100) })} <Icon.Arrow />
-              </>
-            )}
-          </button>
-          <p className="checkout-dim checkout-note">{t("checkout.declinedHint", { card: DECLINED_CARD })}</p>
+              {/* autoComplete="off": we don't want the browser to fill in a real card. */}
+              <fieldset disabled={step === "processing"} className="checkout-fields">
+                <label>
+                  <span>{t("checkout.name")}</span>
+                  <input
+                    value={name}
+                    onChange={(e) => setName(e.target.value.slice(0, 26))}
+                    autoComplete="off"
+                    required
+                    {...track("name")}
+                  />
+                </label>
+                <label>
+                  <span>{t("checkout.card")}</span>
+                  <input
+                    value={card}
+                    onChange={(e) => setCard(formatCard(e.target.value))}
+                    {...track("card")}
+                    inputMode="numeric"
+                    placeholder="4242 4242 4242 4242"
+                    autoComplete="off"
+                  />
+                </label>
+                <div className="checkout-row">
+                  <label>
+                    <span>{t("checkout.expiry")}</span>
+                    <input
+                      value={expiry}
+                      onChange={(e) => setExpiry(formatExpiry(e.target.value))}
+                      {...track("expiry")}
+                      inputMode="numeric"
+                      placeholder={t("checkout.expiryHint")}
+                      autoComplete="off"
+                    />
+                  </label>
+                  <label>
+                    <span>CVC</span>
+                    <input
+                      value={cvc}
+                      onChange={(e) => setCvc(digits(e.target.value).slice(0, 4))}
+                      {...track("cvc")}
+                      inputMode="numeric"
+                      placeholder="123"
+                      autoComplete="off"
+                    />
+                  </label>
+                </div>
+              </fieldset>
+
+              {error && (
+                <p className="checkout-error" role="alert">
+                  {error}
+                </p>
+              )}
+
+              <button type="submit" className="btn-checkout" disabled={step === "processing"}>
+                {step === "processing" ? (
+                  <>
+                    <span className="checkout-spinner" aria-hidden="true" /> {t("checkout.processing")}
+                  </>
+                ) : (
+                  <>
+                    {t("checkout.pay", {
+                      amount: formatPrice(paidCents / 100),
+                    })}{" "}
+                    <Icon.Arrow />
+                  </>
+                )}
+              </button>
+              <p className="checkout-dim checkout-note">
+                {t("checkout.declinedHint", { card: DECLINED_CARD })}
+              </p>
+            </div>
+          </div>
         </form>
       )}
     </dialog>
@@ -283,7 +325,11 @@ export function CheckoutModal({ open, totalCents, onClose }: Props) {
 /** "2026-12-17T10:00:00Z" → "17 dic 2026" */
 function formatDay(value: string | null, language: string): string {
   const date = value ? new Date(value) : new Date();
-  return new Intl.DateTimeFormat(language, { day: "numeric", month: "short", year: "numeric" }).format(date);
+  return new Intl.DateTimeFormat(language, {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  }).format(date);
 }
 
 /** Only the numbers of a text. */
@@ -293,7 +339,9 @@ function digits(value: string): string {
 
 /** "4242424242424242" → "4242 4242 4242 4242" */
 function formatCard(value: string): string {
-  return digits(value).slice(0, 16).replace(/(\d{4})(?=\d)/g, "$1 ");
+  return digits(value)
+    .slice(0, 16)
+    .replace(/(\d{4})(?=\d)/g, "$1 ");
 }
 
 /** "1230" → "12/30" */

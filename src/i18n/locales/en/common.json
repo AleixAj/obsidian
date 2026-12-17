@@ -149,6 +149,13 @@
       "hint": "You can follow its status anytime from your profile, under “Orders”.",
       "orders": "View my orders",
       "continue": "Keep shopping"
+    },
+    "totalLabel": "Total to pay",
+    "preview": {
+      "holder": "Cardholder",
+      "expires": "Expires",
+      "namePlaceholder": "Your name",
+      "back": "Test card. Not valid for real payments."
     }
   },
   "productCard": {
