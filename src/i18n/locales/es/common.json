@@ -112,14 +112,44 @@
     "free": "GRATIS",
     "total": "Total",
     "checkout": "Pagar",
-    "placing": "Creando pedido...",
     "note": "Pago de prueba · ",
     "noteGold": "Stripe próximamente",
     "signInToCheckout": "Inicia sesión para terminar la compra",
-    "orderPlaced": "Pedido {{number}} realizado",
     "failed": "No se pudo completar la compra. Inténtalo de nuevo.",
     "soldOut": "Este producto está agotado",
     "updateFailed": "No hemos podido actualizar tu cesta. Inténtalo de nuevo."
+  },
+  "checkout": {
+    "title": "Pago seguro",
+    "testMode": "Modo prueba · no se cobra nada",
+    "fillTest": "Usar tarjeta de prueba",
+    "name": "Titular de la tarjeta",
+    "card": "Número de tarjeta",
+    "expiry": "Caducidad",
+    "expiryHint": "MM/AA",
+    "pay": "Pagar {{amount}}",
+    "processing": "Procesando pago...",
+    "declinedHint": "Prueba también {{card}} para ver un pago rechazado",
+    "errors": {
+      "name": "Escribe el nombre del titular",
+      "card": "El número de tarjeta debe tener 16 cifras",
+      "expiry": "La fecha debe ser MM/AA",
+      "expired": "La tarjeta está caducada",
+      "cvc": "El CVC debe tener 3 o 4 cifras",
+      "declined": "El banco ha rechazado el pago. Prueba con otra tarjeta."
+    },
+    "done": {
+      "title": "¡Pedido completado!",
+      "lead": "Gracias por tu compra. Hemos confirmado el pago y tu pedido ya está registrado.",
+      "order": "Pedido",
+      "date": "Fecha",
+      "pieces": "Piezas",
+      "status": "Estado",
+      "paid": "Pagado",
+      "hint": "Puedes seguir su estado cuando quieras desde tu perfil, en «Pedidos».",
+      "orders": "Ver mis pedidos",
+      "continue": "Seguir comprando"
+    }
   },
   "productCard": {
     "addWishlist": "Añadir a favoritos",

@@ -112,14 +112,44 @@
     "free": "FREE",
     "total": "Total",
     "checkout": "Checkout",
-    "placing": "Placing order...",
     "note": "Test checkout · ",
     "noteGold": "Stripe coming soon",
     "signInToCheckout": "Sign in to finish checkout",
-    "orderPlaced": "Order {{number}} placed",
     "failed": "We couldn't complete your order. Please try again.",
     "soldOut": "This product is sold out",
     "updateFailed": "We couldn't update your bag. Try again."
+  },
+  "checkout": {
+    "title": "Secure payment",
+    "testMode": "Test mode · nothing is charged",
+    "fillTest": "Use test card",
+    "name": "Cardholder name",
+    "card": "Card number",
+    "expiry": "Expiry",
+    "expiryHint": "MM/YY",
+    "pay": "Pay {{amount}}",
+    "processing": "Processing payment...",
+    "declinedHint": "Also try {{card}} to see a declined payment",
+    "errors": {
+      "name": "Enter the cardholder name",
+      "card": "The card number must have 16 digits",
+      "expiry": "The date must be MM/YY",
+      "expired": "The card has expired",
+      "cvc": "The CVC must have 3 or 4 digits",
+      "declined": "The bank declined the payment. Try another card."
+    },
+    "done": {
+      "title": "Order completed!",
+      "lead": "Thanks for your purchase. Your payment is confirmed and your order has been placed.",
+      "order": "Order",
+      "date": "Date",
+      "pieces": "Pieces",
+      "status": "Status",
+      "paid": "Paid",
+      "hint": "You can follow its status anytime from your profile, under “Orders”.",
+      "orders": "View my orders",
+      "continue": "Keep shopping"
+    }
   },
   "productCard": {
     "addWishlist": "Add to wishlist",

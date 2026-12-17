@@ -1,13 +1,13 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useLocation, useNavigate } from "react-router-dom";
 import { MAX_QTY, useCart } from "../../context/CartContext";
 import { useToast } from "../../context/ToastContext";
-import { useCheckout, useUser } from "../../hooks/queries";
-import { apiErrorMessage } from "../../lib/api";
+import { useUser } from "../../hooks/queries";
 import { formatPrice } from "../../utils/format";
 import { Icon } from "../ui/Icon";
 import { Placeholder } from "../ui/Placeholder";
+import { CheckoutModal } from "./CheckoutModal";
 import { catalogColour, catalogSize } from "../../i18n/catalog";
 import type { CartItem } from "../../types";
 import { sizedImage } from "../../utils/image";
@@ -28,7 +28,7 @@ export function CartDrawer() {
   const { t } = useTranslation();
   const { items, isOpen, close, subtotalCents, updateQty, remove } = useCart();
   const { data: user, isPending: isUserPending } = useUser();
-  const checkout = useCheckout();
+  const [paying, setPaying] = useState(false);
   const navigate = useNavigate();
   const location = useLocation();
   const { push } = useToast();
@@ -64,16 +64,9 @@ export function CartDrawer() {
       return;
     }
 
-    checkout.mutate(undefined, {
-      onSuccess: (order) => {
-        push(t("cart.orderPlaced", { number: order.number }));
-        close();
-        navigate("/account/orders");
-      },
-      onError: (error) => {
-        push(apiErrorMessage(error) ?? t("cart.failed"), "warn");
-      },
-    });
+    // Close the drawer and open the fake payment gateway.
+    close();
+    setPaying(true);
   };
 
   return (
@@ -171,9 +164,9 @@ export function CartDrawer() {
               type="button"
               className="btn-checkout"
               onClick={handleCheckout}
-              disabled={checkout.isPending || isUserPending}
+              disabled={isUserPending}
             >
-              {checkout.isPending ? t("cart.placing") : t("cart.checkout")} <Icon.Arrow />
+              {t("cart.checkout")} <Icon.Arrow />
             </button>
             <div className="free-ship">
               {t("cart.note")}<span className="gold">{t("cart.noteGold")}</span>
@@ -181,6 +174,7 @@ export function CartDrawer() {
           </div>
         )}
       </aside>
+      <CheckoutModal open={paying} totalCents={totalCents} onClose={() => setPaying(false)} />
     </>
   );
 }
