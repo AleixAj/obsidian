@@ -32,6 +32,7 @@ const MODEL_PHOTO_TONE: Record<string, string> = {
   "#1a1818": "black",
   "#3a3a3a": "grey",
   "#3a342a": "grey",
+  "#a33a36": "red",
   "#d4af37": "red",
   "#f5efe2": "white",
 };
