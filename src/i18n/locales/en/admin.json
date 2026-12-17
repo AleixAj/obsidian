@@ -415,7 +415,8 @@
   "users": {
     "title": "Users & roles",
     "subtitle": "Who can use the panel, and what each role can do",
-    "readOnly": "You're using a shared demo account, so changes to the team are turned off. Otherwise anyone could give their own account admin access.",
+    "readOnly": "This is a shared demo account: you can try everything here, but changes to the team are not saved. Otherwise anyone could give their own account admin access.",
+    "demoNotSaved": "Demo mode: this change is not saved.",
     "loading": "Loading the team…",
     "loadError": "Could not load the team.",
     "team": "Team · {{total}}",

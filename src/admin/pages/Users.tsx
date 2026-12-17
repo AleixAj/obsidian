@@ -24,12 +24,20 @@ export function Users() {
   const removeStaff = useRemoveStaff();
   const { push } = useToast();
   const [form, setForm] = useState({ name: "", email: "", role: "warehouse" as Role });
+  // Role changes made in demo mode. They only live on this screen.
+  const [demoRoles, setDemoRoles] = useState<Record<number, Role>>({});
 
-  // The shared demo admin can look around but not change the team (the API blocks it too).
-  const readOnly = me?.is_demo ?? true;
+  // The shared demo admin can try everything, but nothing is saved
+  // (the API blocks it too). Otherwise anyone could make themselves admin.
+  const isDemo = me?.is_demo ?? true;
 
   function handleAdd(event: FormEvent) {
     event.preventDefault();
+    if (isDemo) {
+      push(t("users.demoNotSaved"), "warn");
+      setForm({ name: "", email: "", role: "warehouse" });
+      return;
+    }
     addStaff.mutate(form, {
       onSuccess: () => {
         push(t("users.added", { name: form.name, email: form.email }));
@@ -40,6 +48,11 @@ export function Users() {
   }
 
   function handleRole(id: number, role: Role) {
+    if (isDemo) {
+      setDemoRoles({ ...demoRoles, [id]: role });
+      push(t("users.demoNotSaved"), "warn");
+      return;
+    }
     changeRole.mutate(
       { id, role },
       {
@@ -51,6 +64,10 @@ export function Users() {
 
   function handleRemove(id: number, name: string) {
     if (!window.confirm(t("users.confirmRemove", { name }))) return;
+    if (isDemo) {
+      push(t("users.demoNotSaved"), "warn");
+      return;
+    }
     removeStaff.mutate(id, {
       onSuccess: () => push(t("users.removed", { name })),
       onError: (error) => push(errorMessage(error, t("users.removeError")), "warn"),
@@ -61,7 +78,7 @@ export function Users() {
     <>
       <PageHeader title={t("users.title")} subtitle={t("users.subtitle")} />
 
-      {readOnly && (
+      {isDemo && (
         <div className="adm-note">{t("users.readOnly")}</div>
       )}
 
@@ -110,9 +127,9 @@ export function Users() {
                         <td>
                           <select
                             className="adm-input adm-select"
-                            value={person.role}
+                            value={demoRoles[person.id] ?? person.role}
                             onChange={(e) => handleRole(person.id, e.target.value as Role)}
-                            disabled={readOnly || isMe || changeRole.isPending}
+                            disabled={isMe || changeRole.isPending}
                             aria-label={t("users.roleOf", { name: person.name })}
                           >
                             {ROLES.map((role) => (
@@ -124,7 +141,7 @@ export function Users() {
                         </td>
                         <td className="adm-muted">{dateTime(person.last_login_at)}</td>
                         <td className="num">
-                          {!isMe && !readOnly && (
+                          {!isMe && (
                             <button type="button" className="adm-btn adm-btn--danger" onClick={() => handleRemove(person.id, person.name)}>
                               {t("users.remove")}
                             </button>
@@ -181,7 +198,7 @@ export function Users() {
                 <h2>{t("users.addSomeone")}</h2>
               </div>
               <form className="adm-form" onSubmit={handleAdd}>
-                <fieldset className="adm-fieldset adm-form" disabled={readOnly || addStaff.isPending}>
+                <fieldset className="adm-fieldset adm-form" disabled={addStaff.isPending}>
                   <label>
                     {t("users.name")}
                     <input className="adm-input" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} required maxLength={120} />

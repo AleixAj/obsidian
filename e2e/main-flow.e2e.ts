@@ -109,7 +109,11 @@ test("the admin sees the overview and the team", async ({ page }) => {
 
   await page.getByRole("link", { name: /Users & roles/ }).click();
   await expect(page.getByText("Lucía Fernández")).toBeVisible();
-  // The shared demo admin can't change the team.
-  await expect(page.getByText(/changes to the team are turned off/)).toBeVisible();
-  await expect(page.getByRole("button", { name: "Add to the team" })).toBeDisabled();
+  // The shared demo admin can try the form, but nothing is saved.
+  await expect(page.getByText(/changes to the team are not saved/)).toBeVisible();
+  await page.getByLabel("Name").fill("Test Person");
+  await page.getByLabel(/^Email/).fill("test.person@example.com");
+  await page.getByRole("button", { name: "Add to the team" }).click();
+  await expect(page.getByText("Demo mode: this change is not saved.")).toBeVisible();
+  await expect(page.getByText("test.person@example.com")).toHaveCount(0);
 });

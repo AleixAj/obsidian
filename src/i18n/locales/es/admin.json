@@ -415,7 +415,8 @@
   "users": {
     "title": "Usuarios y roles",
     "subtitle": "Quién puede usar el panel y qué puede hacer cada rol",
-    "readOnly": "Estás usando una cuenta de demo compartida, así que los cambios en el equipo están desactivados. Si no, cualquiera podría darse acceso de administrador.",
+    "readOnly": "Es una cuenta de demo compartida: puedes probarlo todo, pero los cambios en el equipo no se guardan. Si no, cualquiera podría darse acceso de administrador.",
+    "demoNotSaved": "Modo demo: este cambio no se guarda.",
     "loading": "Cargando el equipo…",
     "loadError": "No se ha podido cargar el equipo.",
     "team": "Equipo · {{total}}",
